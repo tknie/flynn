@@ -127,7 +127,7 @@ func TestReferenceOracleParse(t *testing.T) {
 
 }
 
-func TestReferenceFailuer(t *testing.T) {
+func TestReferenceFailure(t *testing.T) {
 	InitLog(t)
 
 	_, p, err := NewReference("aaxx")
@@ -175,4 +175,11 @@ func TestParseURL(t *testing.T) {
 	assert.Equal(t, "remote.host", r.Host)
 	assert.Equal(t, 81234, r.Port)
 	assert.Empty(t, p)
+	r, p, err = ParseUrl("postgres://elke.ketschau@web.de:xxxxxx@postgres:5432/bitgarten")
+	assert.NoError(t, err)
+	assert.NotNil(t, r)
+	assert.Equal(t, "postgres", r.Host)
+	assert.Equal(t, 5432, r.Port)
+	assert.Equal(t, "bitgarten", r.Database)
+	assert.Equal(t, "xxxxxx", p)
 }
