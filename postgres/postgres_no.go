@@ -34,6 +34,11 @@ func New(id common.RegDbID, url string) (common.Database, error) {
 	return nil, errorrepo.NewError("DB065535")
 }
 
+// Login login to database authorization check with user and password
+func (pg *PostGres) Login(user, password string) error {
+	return errorrepo.NewError("DB065535")
+}
+
 // SetCredentials set credentials to connect to database
 func (ada *postgres) SetCredentials(user, password string) error {
 	return errorrepo.NewError("DB065535")

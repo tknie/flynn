@@ -201,6 +201,15 @@ func (ref *Reference) OptionString() string {
 	return options
 }
 
+func (ref *Reference) FormatDSN() string {
+	options := ""
+	for _, o := range ref.Options {
+		options += " " + o
+	}
+	return fmt.Sprintf("user=%s password=%s host=%s port=%s dbname=%s pool_max_conns=10"+options,
+		ref.User, passwdPlaceholder, ref.Host, fmt.Sprint(ref.Port), ref.Database)
+}
+
 // ParseTypeName parse type string to internal type
 func ParseTypeName(t string) ReferenceType {
 	switch strings.ToLower(t) {

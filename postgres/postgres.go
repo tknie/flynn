@@ -129,6 +129,16 @@ func New(id common.RegDbID, url string) (common.Database, error) {
 	return NewInstance(id, reference, passwd)
 }
 
+// Login login to database authorization check with user and password
+func (pg *PostGres) Login(user, password string) error {
+	fmt.Printf("Login to %s with user=%s and password=%s\n", pg.URL(), user, password)
+	pg.SetCredentials(user, password)
+	defer pg.Close()
+	_, err := pg.BatchSelect("SELECT 1")
+	fmt.Printf("Login to %s with user=%s and password=%s: %v\n", pg.URL(), user, password, err)
+	return err
+}
+
 // SetCredentials set credentials to connect to database
 func (pg *PostGres) SetCredentials(user, password string) error {
 	pg.ConRef.User = user
@@ -147,7 +157,7 @@ func (pg *PostGres) generateURL() string {
 
 // Reference reference to postgres URL
 func (pg *PostGres) Reference() (string, string) {
-	return "pgx", pg.generateURL()
+	return "pgx", pg.ConRef.FormatDSN()
 }
 
 // IndexNeeded index needed for the SELECT statement value reference
@@ -1137,17 +1147,21 @@ func (pg *PostGres) Batch(batch string) error {
 // BatchSelect batch SQL query in table with values returned
 func (pg *PostGres) BatchSelect(batch string) ([][]interface{}, error) {
 	layer, url := pg.Reference()
+	log.Log.Debugf("Trigger batch select: %s/%s -> %s", batch, url, url)
 	db, err := sql.Open(layer, url)
 	if err != nil {
 		return nil, err
 	}
 	defer db.Close()
 	// Query batch SQL
+	log.Log.Debugf("Open and query: %s", batch)
 	rows, err := db.Query(batch)
 	if err != nil {
+		log.Log.Errorf("Batch SQL error: %v", err)
 		return nil, err
 	}
 	defer rows.Close()
+	log.Log.Debugf("Batch SQL rows: %#v", rows)
 	ct, err := rows.ColumnTypes()
 	if err != nil {
 		return nil, err

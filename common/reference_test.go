@@ -76,6 +76,7 @@ func TestReferenceURL(t *testing.T) {
 	assert.Equal(t, &Reference{Driver: PostgresType, Host: "localhost", Port: 5432, Database: "bitgarten",
 		User: "", Options: []string{"sslmode=require"}}, ref)
 	assert.Equal(t, "", p)
+	assert.Equal(t, "user= password= host=localhost port=5432 dbname=bitgarten sslmode=require", ref.FormatDSN())
 	ref, p, err = NewReference("postgres://admin@localhost:5432/bitgarten?sslmode=require")
 	assert.NoError(t, err)
 	assert.Equal(t, &Reference{Driver: PostgresType, Host: "localhost", Port: 5432, Database: "bitgarten",
@@ -114,6 +115,7 @@ func TestReferenceURL(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Empty(t, p)
 	assert.Equal(t, ref.Driver, PostgresType)
+	assert.Equal(t, "user= password= host=localhost port=5432 dbname=bitgarten sslmode=require", ref.FormatDSN())
 }
 
 func TestReferenceOracleParse(t *testing.T) {

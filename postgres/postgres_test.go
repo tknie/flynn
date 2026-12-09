@@ -137,6 +137,23 @@ func TestPostgresTableColumns(t *testing.T) {
 
 }
 
+func TestLogin(t *testing.T) {
+	InitLog(t)
+
+	url := PostgresTable(t)
+	ref, passwd, err := common.NewReference(url)
+	assert.NoError(t, err)
+	pg, err := NewInstance(1, ref, passwd)
+	assert.NoError(t, err)
+	if !assert.NotNil(t, pg) {
+		return
+	}
+	err = pg.Login(ref.User, passwd)
+	assert.NoError(t, err)
+	err = pg.Login("admin", "pasxxsword")
+	assert.Error(t, err)
+}
+
 func TestPostgresBatchSelect(t *testing.T) {
 	InitLog(t)
 

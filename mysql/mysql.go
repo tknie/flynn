@@ -81,6 +81,11 @@ func (mysql *Mysql) Clone() common.Database {
 	return newMy
 }
 
+// Login login to database authorization check with user and password
+func (mysql *Mysql) Login(user, password string) error {
+	return errorrepo.NewError("DB065535")
+}
+
 // SetCredentials set credentials to connect to database
 func (mysql *Mysql) SetCredentials(user, password string) error {
 	mysql.ConRef.User = user

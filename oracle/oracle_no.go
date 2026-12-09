@@ -39,6 +39,11 @@ func New(id common.RegDbID, url string) (common.Database, error) {
 func (ada *oracle) FreeHandler() {
 }
 
+// Login login to database authorization check with user and password
+func (oracle *Oracle) Login(user, password string) error {
+	return errorrepo.NewError("DB065535")
+}
+
 // SetCredentials set credentials to connect to database
 func (ada *oracle) SetCredentials(user, password string) error {
 	return errorrepo.NewError("DB065535")

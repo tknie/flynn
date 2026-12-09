@@ -106,6 +106,11 @@ func (oracle *Oracle) Clone() common.Database {
 	return newOc
 }
 
+// Login login to database authorization check with user and password
+func (oracle *Oracle) Login(user, password string) error {
+	return errorrepo.NewError("DB065535")
+}
+
 // SetCredentials set credentials to connect to database
 func (oracle *Oracle) SetCredentials(user, password string) error {
 	oracle.user = user

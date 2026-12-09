@@ -100,6 +100,7 @@ type Entries struct {
 }
 
 type Database interface {
+	Login(user, password string) error
 	Used()
 	ID() RegDbID
 	URL() string
@@ -170,6 +171,14 @@ func (cd *CommonDatabase) Used() {
 
 func (id RegDbID) String() string {
 	return fmt.Sprintf("ID:%04d", id)
+}
+
+func (id RegDbID) Login(user, password string) error {
+	driver, err := searchDataDriver(id)
+	if err != nil {
+		return err
+	}
+	return driver.Login(user, password)
 }
 
 // SetCredentials set credentials to connect to database
