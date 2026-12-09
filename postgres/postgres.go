@@ -131,11 +131,9 @@ func New(id common.RegDbID, url string) (common.Database, error) {
 
 // Login login to database authorization check with user and password
 func (pg *PostGres) Login(user, password string) error {
-	fmt.Printf("Login to %s with user=%s and password=%s\n", pg.URL(), user, password)
 	pg.SetCredentials(user, password)
 	defer pg.Close()
 	_, err := pg.BatchSelect("SELECT 1")
-	fmt.Printf("Login to %s with user=%s and password=%s: %v\n", pg.URL(), user, password, err)
 	return err
 }
 
@@ -1148,7 +1146,7 @@ func (pg *PostGres) Batch(batch string) error {
 // BatchSelect batch SQL query in table with values returned
 func (pg *PostGres) BatchSelect(batch string) ([][]interface{}, error) {
 	layer, url := pg.Reference()
-	log.Log.Debugf("Trigger batch select: %s/%s -> %s", batch, url, url)
+	log.Log.Debugf("Trigger batch select: %s -> %s", batch, url)
 	db, err := sql.Open(layer, url)
 	if err != nil {
 		return nil, err
@@ -1162,25 +1160,31 @@ func (pg *PostGres) BatchSelect(batch string) ([][]interface{}, error) {
 		return nil, err
 	}
 	defer rows.Close()
-	log.Log.Debugf("Batch SQL rows: %#v", rows)
+	log.Log.Debugf("Batch SQL rows: %#v (%v)", rows, err)
 	ct, err := rows.ColumnTypes()
 	if err != nil {
+		log.Log.Errorf("Batch ColumnTypes error: %v", err)
 		return nil, err
 	}
+	defer rows.Close()
+
 	result := make([][]interface{}, 0)
 	for rows.Next() {
-		if rows.Err() != nil {
-			log.Log.Errorf("Batch SQL error: %v", rows.Err())
-			return nil, rows.Err()
-		}
 		data := common.CreateTypeData(ct)
 		err := rows.Scan(data...)
 		if err != nil {
+			log.Log.Errorf("Batch SQL scan: %v", err)
 			return nil, err
 		}
 		data = common.Unpointer(data)
 		result = append(result, data)
 	}
+	err = rows.Err()
+	if err != nil {
+		log.Log.Errorf("Batch SQL rows error: %v", err)
+		return nil, err
+	}
+
 	return result, nil
 }
 

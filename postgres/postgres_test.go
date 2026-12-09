@@ -140,18 +140,26 @@ func TestPostgresTableColumns(t *testing.T) {
 func TestLogin(t *testing.T) {
 	InitLog(t)
 
-	url := PostgresTable(t)
-	ref, passwd, err := common.NewReference(url)
+	ref, passwd, err := common.NewReference("postgres://admin:test123@photodb:5432/photodb")
 	assert.NoError(t, err)
-	pg, err := NewInstance(1, ref, passwd)
+	fmt.Println("Login test with DSN: " + ref.FormatDSNPwd(passwd))
+	pg, err := NewInstance(1, ref, "pasxxsword")
 	assert.NoError(t, err)
 	if !assert.NotNil(t, pg) {
 		return
 	}
+	err = pg.Login(ref.User, "pasxxsword")
+	assert.Error(t, err)
+	pg, err = NewInstance(1, ref, passwd)
+	assert.NoError(t, err)
 	err = pg.Login(ref.User, passwd)
 	assert.NoError(t, err)
-	err = pg.Login("admin", "pasxxsword")
+	ref.User = "test@tux-tkn.de"
+	err = pg.Login(ref.User, "pasxxsword")
 	assert.Error(t, err)
+	p := os.Getenv("PHOTODB_PWD")
+	err = pg.Login(ref.User, p)
+	assert.NoError(t, err)
 }
 
 func TestPostgresBatchSelect(t *testing.T) {
@@ -429,7 +437,7 @@ func TestPostgresReference(t *testing.T) {
 func TestPostgresBTemp(t *testing.T) {
 	InitLog(t)
 
-	url := "postgres://admin:test123@10.10.50.201:5432/photodb"
+	url := "postgres://admin:test123@photodb:5432/photodb"
 	pg, err := New(1, url)
 	assert.NoError(t, err)
 	if !assert.NotNil(t, pg) {
