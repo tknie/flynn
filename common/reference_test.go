@@ -185,3 +185,15 @@ func TestParseURL(t *testing.T) {
 	assert.Equal(t, "bitgarten", r.Database)
 	assert.Equal(t, "xxxxxx", p)
 }
+
+func TestFormatDSN(t *testing.T) {
+	InitLog(t)
+
+	ref, p, err := NewReference("postgres://admin:axx@localhost:5432/bitgarten?pool_max_conns=10")
+	assert.NoError(t, err)
+	assert.Equal(t, &Reference{Driver: PostgresType, Host: "localhost", Port: 5432, Database: "bitgarten",
+		User: "admin", Options: []string{"pool_max_conns=10"}}, ref)
+	assert.Equal(t, "axx", p)
+	assert.Equal(t, "user=admin password=axx host=localhost port=5432 dbname=bitgarten pool_max_conns=10", ref.FormatDSNPwd(p))
+
+}

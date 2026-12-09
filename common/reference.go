@@ -202,12 +202,16 @@ func (ref *Reference) OptionString() string {
 }
 
 func (ref *Reference) FormatDSN() string {
+	return ref.FormatDSNPwd("")
+}
+
+func (ref *Reference) FormatDSNPwd(password string) string {
 	options := ""
 	for _, o := range ref.Options {
 		options += " " + o
 	}
-	return fmt.Sprintf("user=%s password=%s host=%s port=%s dbname=%s pool_max_conns=10"+options,
-		ref.User, passwdPlaceholder, ref.Host, fmt.Sprint(ref.Port), ref.Database)
+	return fmt.Sprintf("user=%s password=%s host=%s port=%s dbname=%s"+options,
+		ref.User, password, ref.Host, fmt.Sprint(ref.Port), ref.Database)
 }
 
 // ParseTypeName parse type string to internal type

@@ -59,7 +59,9 @@ func (q *Query) Select() (string, error) {
 		ti := CreateInterface(q.DataStruct, q.Fields)
 		q.TypeInfo = ti
 		selectCmd.WriteString(ti.CreateQueryFields())
-		selectCmd.WriteString(" FROM " + q.TableName + " tn")
+		selectCmd.WriteString(" FROM ")
+		selectCmd.WriteString(q.TableName)
+		selectCmd.WriteString(" tn")
 	default:
 		selectCmd.WriteString("SELECT ")
 		if q.Descriptor {
@@ -75,13 +77,17 @@ func (q *Query) Select() (string, error) {
 				selectCmd.WriteString(s)
 			}
 		}
-		selectCmd.WriteString(" FROM " + q.TableName + " tn")
+		selectCmd.WriteString(" FROM ")
+		selectCmd.WriteString(q.TableName)
+		selectCmd.WriteString(" tn")
 	}
 	if q.Search != "" {
-		selectCmd.WriteString(" WHERE " + q.Search)
+		selectCmd.WriteString(" WHERE ")
+		selectCmd.WriteString(q.Search)
 	}
 	if q.Join != "" {
-		selectCmd.WriteString(" LIKE " + q.Join)
+		selectCmd.WriteString(" LIKE ")
+		selectCmd.WriteString(q.Join)
 	}
 	if len(q.Group) > 0 {
 		selectCmd.WriteString(" GROUP BY ")
@@ -109,11 +115,13 @@ func (q *Query) Select() (string, error) {
 				return "", errorrepo.NewError("DB000017")
 			}
 			log.Log.Debugf("Order by: " + x)
+			selectCmd.WriteString(entry[0])
+			selectCmd.WriteByte(' ')
 			switch x {
 			case "ASC", "DESC":
-				selectCmd.WriteString(entry[0] + " " + x)
+				selectCmd.WriteString(x)
 			default:
-				selectCmd.WriteString(entry[0] + " ASC")
+				selectCmd.WriteString("ASC")
 			}
 		}
 	}

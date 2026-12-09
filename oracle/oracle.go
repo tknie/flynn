@@ -271,6 +271,8 @@ func (oracle *Oracle) Ping() error {
 	if err != nil {
 		return err
 	}
+	defer rows.Close()
+
 	owner := ""
 	tableName := ""
 	for rows.Next() {
@@ -279,6 +281,9 @@ func (oracle *Oracle) Ping() error {
 			return err
 		}
 		oracle.dbTableNames = append(oracle.dbTableNames, owner+"."+tableName)
+	}
+	if err = rows.Err(); err != nil {
+		return err
 	}
 
 	return nil
