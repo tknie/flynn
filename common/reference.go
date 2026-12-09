@@ -210,8 +210,9 @@ func (ref *Reference) FormatDSNPwd(password string) string {
 	for _, o := range ref.Options {
 		options += " " + o
 	}
-	return fmt.Sprintf("user=%s password=%s host=%s port=%s dbname=%s"+options,
-		ref.User, password, ref.Host, fmt.Sprint(ref.Port), ref.Database)
+	pwd := " password=" + password
+	return fmt.Sprintf("user=%s%s host=%s port=%s dbname=%s"+options,
+		ref.User, pwd, ref.Host, fmt.Sprint(ref.Port), ref.Database)
 }
 
 // ParseTypeName parse type string to internal type

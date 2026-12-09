@@ -78,7 +78,7 @@ func updateTest(t *testing.T, target *target) error {
 func TestPostgresUpdateRollbackTransaction(t *testing.T) {
 	InitLog(t)
 	url, _ := postgresTarget(t)
-	fmt.Println("Start postgres transaction update test for layer")
+	fmt.Println("Start postgres transaction update test for layer " + url)
 	x, err := Handle("postgres", url)
 	if !assert.NoError(t, err) {
 		return

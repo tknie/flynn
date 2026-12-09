@@ -77,6 +77,7 @@ func Handler(dbref *common.Reference, password string) (common.RegDbID, error) {
 		return 0, errorrepo.NewError("DB065535")
 	}
 	if err != nil {
+		log.Log.Errorf("Error database connect %v", err)
 		return 0, err
 	}
 	common.RegisterDbClient(db)

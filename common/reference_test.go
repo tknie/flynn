@@ -195,5 +195,7 @@ func TestFormatDSN(t *testing.T) {
 		User: "admin", Options: []string{"pool_max_conns=10"}}, ref)
 	assert.Equal(t, "axx", p)
 	assert.Equal(t, "user=admin password=axx host=localhost port=5432 dbname=bitgarten pool_max_conns=10", ref.FormatDSNPwd(p))
-
+	r, passwd, err := NewReference("postgres://admin:Testtkn1+@postgresql.fritz.box:5432/bitgarten")
+	assert.NoError(t, err)
+	assert.Equal(t, "user=admin password=Testtkn1+ host=postgresql.fritz.box port=5432 dbname=bitgarten", r.FormatDSNPwd(passwd))
 }
