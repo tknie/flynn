@@ -157,7 +157,7 @@ func (pg *PostGres) generateURL() string {
 
 // Reference reference to postgres URL
 func (pg *PostGres) Reference() (string, string) {
-	return "pgx", pg.ConRef.FormatDSN()
+	return "pgx", pg.ConRef.FormatDSNPwd(pg.password)
 }
 
 // IndexNeeded index needed for the SELECT statement value reference
@@ -1127,11 +1127,12 @@ func (pg *PostGres) Batch(batch string) error {
 	}
 	defer db.Close()
 
-	log.Log.Debugf("Calling batch " + batch)
+	log.Log.Debugf("Calling batch: %s layer: %s on database: %s", batch, layer, url)
 
 	// Query batch SQL
 	rows, err := db.Query(batch)
 	if err != nil {
+		log.Log.Errorf("%s Error query batch: %v", pg.ID().String(), err)
 		return err
 	}
 	defer rows.Close()
