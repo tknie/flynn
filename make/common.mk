@@ -10,11 +10,12 @@
 #       http://www.apache.org/licenses/LICENSE-2.0
 #
 
-GO_TAGS     = $(if $(TAGS),$(TAGS),db)
+GO_TAGS      = $(if $(TAGS),$(TAGS),db)
 
-TEST_RUN    = $(if $(TEST),-test.run $(TEST),)
-TIMEOUT     = 2000
-LOGPATH     = $(CURDIR)/logs
+TEST_RUN     = $(if $(TEST),-test.run $(TEST),)
+TIMEOUT      = 2000
+LOGPATH      = $(CURDIR)/logs
+TEST_OUTPUT ?= test-report.out
 
 export LOGPATH
 
@@ -120,7 +121,7 @@ test-report: fmt lint ; $(info $(M) running $(NAME:%=% )tests…) @ ## Run tests
 		DYLD_LIBRARY_PATH="$(DYLD_LIBRARY_PATH):$(ACLDIR)/lib" \
 	    CGO_CFLAGS="$(CGO_CFLAGS)" CGO_LDFLAGS="$(CGO_LDFLAGS) $(CGO_EXT_LDFLAGS)" \
 	    TESTFILES=$(TESTFILES) GO_ADA_MESSAGES=$(MESSAGES) LOGPATH=$(LOGPATH) REFERENCES=$(REFERENCES) \
-	    $(GO) test -v -timeout $(TIMEOUT)s $(TEST_RUN) -tags $(GO_TAGS) $(ARGS) ./... >test-report.out  || cat test-report.out 
+	    $(GO) test -v -timeout $(TIMEOUT)s $(TEST_RUN) -tags $(GO_TAGS) $(ARGS) ./... >$(TEST_OUTPUT) || cat $(TEST_OUTPUT)
 
 TEST_XML_TARGETS := test-xml-bench
 .PHONY: $(TEST_XML_TARGETS) test-xml

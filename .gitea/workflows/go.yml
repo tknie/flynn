@@ -35,21 +35,23 @@ jobs:
 
     - name: Test
       run: |
+        mkdir results
+        export TEST_OUTPUT=results/test-report.out
         make test-report
-        cat test-report.out| $(go env GOBIN)/go-junit-report > TestResults.xml
+        cat $(TEST_OUTPUT)| $(go env GOBIN)/go-junit-report > results/TestResults.xml
         echo "Test results written to TestResults.xml"
-        cat ./TestResults.xml
+        cat ./results/TestResults.xml
 
     - name: Upload Go test results
       uses: christopherhx/gitea-upload-artifact@v4
       with:
         name: Go-results
-        path: ./TestResults.xml
+        path: ./results/TestResults.xml
       if: always()
 
     - name: Test Summary
       uses: test-summary/action@v2
       with:
-        paths: |
-          ./TestResults.xml
+        paths: "./results/TestResults.xml"
+        outputs: "./results/TestResults.md"
       if: always()
