@@ -10,8 +10,11 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
-jobs:
+# Concurrency can be used at workflow level or job level
+concurrency:
+  group: build-and-test
 
+jobs:
   build:
     runs-on: ubuntu-latest
     steps:
