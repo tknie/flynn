@@ -39,3 +39,5 @@ test/
 logs/
 promote/
 .scannerwork/
+test.out
+report.xml

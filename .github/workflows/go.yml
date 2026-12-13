@@ -29,8 +29,8 @@ jobs:
 
     - name: Test
       run: |
-        make test-verbose-out
-        cat test.out| go-junit-report > TestResults-${{ matrix.go-version }}.xml
+        make test-out
+        cat test.out| $(go env GOBIN)/go-junit-report > TestResults-${{ matrix.go-version }}.xml
 
     - name: Upload Go test results
       uses: actions/upload-artifact@v4
