@@ -27,6 +27,9 @@ jobs:
 
     - name: Build
       run: |
+        v=$(git tag|sort -V|tail -1)
+        tv=$(echo "${v%.*}.$((${v##*.}+1))")
+        echo "Building version $v -> $tv"
         go install github.com/jstemmer/go-junit-report@latest
         make
 
@@ -35,18 +38,18 @@ jobs:
         make test-report
         cat test-report.out| $(go env GOBIN)/go-junit-report > TestResults.xml
         echo "Test results written to TestResults.xml"
-        cat TestResults.xml
+        cat ./TestResults.xml
 
     - name: Upload Go test results
       uses: christopherhx/gitea-upload-artifact@v4
       with:
         name: Go-results
-        path: TestResults.xml
+        path: ./TestResults.xml
       if: always()
 
     - name: Test Summary
-      uses: test-summary/action@v1
+      uses: test-summary/action@v2
       with:
         paths: |
-          TestResults.xml
+          ./TestResults.xml
       if: always()
