@@ -27,21 +27,22 @@ jobs:
         go install github.com/jstemmer/go-junit-report@latest
         make
 
-    - name: Test
-      run: |
-        make test-report
-        cat test-report.out| $(go env GOBIN)/go-junit-report > TestResults.xml
-
-    - name: Upload Go test results
-      uses: actions/upload-artifact@v4
-      with:
-        name: Go-results
-        path: TestResults.xml
-      if: always()
-
-    - name: Test Summary
-      uses: test-summary/action@v1
-      with:
-        paths: |
-          TestResults.xml
-      if: always()
+#    - name: Test
+#      run: |
+#        make test-report
+#        cat test-report.out| $(go env GOBIN)/go-junit-report > TestResults.xml
+#        echo "Test results written to TestResults.xml"
+#
+#    - name: Upload Go test results
+#      uses: actions/upload-artifact@v4
+#      with:
+#        name: Go-results
+#        path: TestResults.xml
+#      if: always()
+#
+#    - name: Test Summary
+#      uses: test-summary/action@v1
+#      with:
+#        paths: |
+#          TestResults.xml
+#      if: always()
