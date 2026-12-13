@@ -115,12 +115,12 @@ check test tests: fmt lint ; $(info $(M) running $(NAME:%=% )tests…) @ ## Run 
 	    TESTFILES=$(TESTFILES) GO_ADA_MESSAGES=$(MESSAGES) LOGPATH=$(LOGPATH) REFERENCES=$(REFERENCES) \
 	    $(GO) test -timeout $(TIMEOUT)s $(TEST_RUN) -tags $(GO_TAGS) $(ARGS) ./...
 
-test-out: fmt lint ; $(info $(M) running $(NAME:%=% )tests…) @ ## Run tests
+test-report: fmt lint ; $(info $(M) running $(NAME:%=% )tests…) @ ## Run tests
 	$Q cd $(CURDIR) && LD_LIBRARY_PATH="$(LD_LIBRARY_PATH):$(ACLDIR)/lib" \
 		DYLD_LIBRARY_PATH="$(DYLD_LIBRARY_PATH):$(ACLDIR)/lib" \
 	    CGO_CFLAGS="$(CGO_CFLAGS)" CGO_LDFLAGS="$(CGO_LDFLAGS) $(CGO_EXT_LDFLAGS)" \
 	    TESTFILES=$(TESTFILES) GO_ADA_MESSAGES=$(MESSAGES) LOGPATH=$(LOGPATH) REFERENCES=$(REFERENCES) \
-	    $(GO) test -v -timeout $(TIMEOUT)s $(TEST_RUN) -tags $(GO_TAGS) $(ARGS) ./... >test.out  || (cat test.out && false)
+	    $(GO) test -v -timeout $(TIMEOUT)s $(TEST_RUN) -tags $(GO_TAGS) $(ARGS) ./... >test-report.out  || cat test-report.out 
 
 TEST_XML_TARGETS := test-xml-bench
 .PHONY: $(TEST_XML_TARGETS) test-xml

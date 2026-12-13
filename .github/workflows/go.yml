@@ -29,18 +29,19 @@ jobs:
 
     - name: Test
       run: |
-        make test-out
-        cat test.out| $(go env GOBIN)/go-junit-report > TestResults-${{ matrix.go-version }}.xml
+        make test-report
+        cat test-report.out| $(go env GOBIN)/go-junit-report > TestResults.xml
 
     - name: Upload Go test results
       uses: actions/upload-artifact@v4
       with:
-        name: Go-results-${{ matrix.go-version }}
-        path: TestResults-${{ matrix.go-version }}.xml
+        name: Go-results
+        path: TestResults.xml
+      if: always()
 
     - name: Test Summary
       uses: test-summary/action@v1
       with:
         paths: |
-          TestResults-${{ matrix.go-version }}.xml
+          TestResults.xml
       if: always()
