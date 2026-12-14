@@ -146,25 +146,6 @@ func parseOracle(url string) (*Reference, string, error) {
 		log.Log.Debugf("REST NEXT: %s", currentUrl)
 	}
 
-	// var re = regexp.MustCompile(`(?m)(\w+)=([^\s]+)`)
-	// str := url
-	// str = strings.TrimPrefix(str, "oracle://")
-	// log.Log.Debugf("Parse %s", str)
-	// match := re.FindAllStringSubmatch(str, -1)
-	// log.Log.Debugf("Match %v", match)
-	// for _, list := range match {
-	// 	parameterName := strings.ToLower(list[1])
-	// 	switch {
-	// 	case parameterName == "user":
-	// 		ref.User = Trim(list[2])
-	// 	case parameterName == "password":
-	// 		password = Trim(list[2])
-	// 	case parameterName == "connectstring":
-	// 		ref.Options = make([]string, 1)
-	// 		ref.Options[0] = Trim(list[2])
-	// 	}
-	// }
-
 	return ref, password, nil
 }
 
@@ -188,6 +169,7 @@ func NewReference(url string) (*Reference, string, error) {
 	return ref, passwd, nil
 }
 
+// OptionString format options as string
 func (ref *Reference) OptionString() string {
 	options := ""
 	for _, o := range ref.Options {
@@ -201,10 +183,12 @@ func (ref *Reference) OptionString() string {
 	return options
 }
 
+// FormatDSN format DSN without password
 func (ref *Reference) FormatDSN() string {
 	return ref.FormatDSNPwd("")
 }
 
+// FormatDSNPwd format DSN with password
 func (ref *Reference) FormatDSNPwd(password string) string {
 	options := ""
 	for _, o := range ref.Options {
@@ -230,6 +214,14 @@ func ParseTypeName(t string) ReferenceType {
 	return NoType
 }
 
+// SetType set type of reference
 func (r *Reference) SetType(t string) {
 	r.Driver = ParseTypeName(t)
+}
+
+// Clone clone reference with new user
+func (ref *Reference) Clone(user string) *Reference {
+	newRef := &Reference{Driver: ref.Driver, Host: ref.Host, Port: ref.Port, Database: ref.Database, Options: ref.Options}
+	newRef.User = user
+	return newRef
 }
