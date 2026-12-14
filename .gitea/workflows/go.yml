@@ -44,7 +44,7 @@ jobs:
         cat ./results/TestResults.xml
 
     - name: Upload Go test results
-      uses: https://github.com/christopherhx/gitea-upload-artifact@v4
+      uses: https://github.com/christopherhx/gitea-upload-artifact@v6
       with:
         name: Go-results
         path: ./results/TestResults.xml
