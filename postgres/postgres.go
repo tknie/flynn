@@ -147,10 +147,7 @@ func (pg *PostGres) SetCredentials(user, password string) error {
 
 func (pg *PostGres) generateURL() string {
 	reference := pg.ConRef
-	user := pg.ConRef.User
-	url := fmt.Sprintf("postgres://%s:%s@%s:%d/%s%s", user, pg.password,
-		reference.Host, reference.Port, reference.Database, reference.OptionString())
-	return url
+	return reference.FormatDSNPwd(pg.password)
 }
 
 // Reference reference to postgres URL
@@ -192,7 +189,7 @@ func (pg *PostGres) Maps() ([]string, error) {
 }
 
 func (pg *PostGres) getPool() (*pool, error) {
-	url := pg.generateURL()
+	url := pg.ConRef.FormatDSNPwd(pg.password)
 	if p, ok := poolMap.Load(url); ok {
 		pl := p.(*pool)
 		pl.lock.Lock()

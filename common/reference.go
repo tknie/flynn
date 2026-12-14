@@ -221,6 +221,9 @@ func (r *Reference) SetType(t string) {
 
 // Clone clone reference with new user
 func (ref *Reference) Clone(user string) *Reference {
+	if ref == nil {
+		return nil
+	}
 	newRef := &Reference{Driver: ref.Driver, Host: ref.Host, Port: ref.Port, Database: ref.Database, Options: ref.Options}
 	newRef.User = user
 	return newRef
