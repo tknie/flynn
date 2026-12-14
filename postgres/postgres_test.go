@@ -421,7 +421,7 @@ func TestPostgresReference(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, ref, pg.ConRef)
 	// assert.Equal(t, "postgres://admin:<password>@localhost:5432/bitgarten?pool_max_conns=10", pg.dbURL)
-	assert.Equal(t, "postgres://admin:axx@localhost:5432/bitgarten?pool_max_conns=10", pg.generateURL())
+	assert.Equal(t, "user=admin password=axx host=localhost port=5432 dbname=bitgarten pool_max_conns=10", pg.generateURL())
 
 	ref, p, err = common.NewReference("postgres://admin:axx@localhost:5432/xxx")
 	assert.NoError(t, err)
@@ -430,7 +430,7 @@ func TestPostgresReference(t *testing.T) {
 	pg = db.(*PostGres)
 	assert.NoError(t, err)
 	assert.Equal(t, pg.ConRef, ref)
-	assert.Equal(t, "postgres://admin:axx@localhost:5432/xxx", pg.generateURL())
+	assert.Equal(t, "user=admin password=axx host=localhost port=5432 dbname=xxx", pg.generateURL())
 
 }
 
